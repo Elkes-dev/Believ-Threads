@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+
+@theme{
+  --color-threads-gray:#0F0F0F;
+  --color-threads-gray-light:#7A7A7A;
+  --color-threads-gray-dark:#1E1E1E;
+  --color-threads-modale:#414040;
+};
+
+/* Post */
+.post {
+    @apply border-b border-threads-gray-dark hover:bg-threads-gray-dark hover:bg-gray-700/80 duration-150 py-4 flex gap-5;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/*Form  */
+.input {
+    @apply bg-threads-gray-dark block w-full mt-3 text-white rounded-xl p-5 placeholder:text-threads-gray-light;
+}
+.options {
+    @apply absolute top-5 right-0 z-10 bg-threads-modale border border-threads-gray-light overflow-hidden rounded-xl shadow;
+}
+.option {
+    @apply bg-threads-modale px-4 py-1 cursor-pointer hover:bg-threads-gray-dark duration-150;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/*
+.label {
+    @apply font-bold text-white text-base;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Post 
+.post {
+    @apply border-b border-threads-gray-dark hover:bg-threads-gray-dark hover:bg-opacity-80 duration-150 py-4 flex gap-5;
+}
+.options {
+    @apply absolute top-5 right-0 z-10 bg-threads-modal border border-threads-gray-light overflow-hidden rounded-xl shadow;
+}
+.option {
+    @apply bg-threads-modal px-4 py-1 cursor-pointer hover:bg-threads-gray-dark duration-150;
+}*/
+
+
+.modale-background {
+    @apply bg-gray-900/80 fixed top-0 left-0 bottom-0 right-0 flex justify-center items-center z-30;
+}
+.modale-foreground {
+    @apply rounded-xl shadow lg:w-[740px] w-10/12 overflow-y-auto p-5 bg-threads-modale border border-threads-gray-light;
+}
+.modale-user-foreground {
+    @apply rounded-xl shadow lg:w-[740px] w-10/12 overflow-y-auto p-5 bg-threads-modale border border-threads-gray-light;
+}
+
+/* Auth */
+.auth-method {
+    @apply border rounded-3xl border-threads-gray-light p-5 bg-threads-gray hover:bg-gray-900 duration-150;
+}
+.title{
+  @apply text-center text-white font-bold text-xl
+}
+
+
+.user-button {
+    @apply border border-threads-gray-light rounded-xl py-3 w-full text-center hover:bg-threads-gray-light duration-150 cursor-pointer mt-3;
 }
